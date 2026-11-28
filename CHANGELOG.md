@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Pin Ziran fe57aa00 and Kryon 0724d828 so game hosts keep one Kryon in the
+  graph with typed TSX controls.
+
 - Pin Ziran e265c54e and Kryon f4bda473 so game hosts keep one Kryon in the graph with typed TSX controls.
 
 - Share published Ziran dc3ecf0a and Kryon e2b0fbd8 with native app hosts.
