@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the published GPU image lifecycle with native and WebGL2 hosts.
+
 - Share published Ziran bbaac5e4 and Kryon f2156efb with native GPU image consumers.
 
 - Align published Ziran ef3f600d and Kryon 04a6d240 with maintained game consumers.
