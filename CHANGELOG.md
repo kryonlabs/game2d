@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share published Ziran bbaac5e4 and Kryon f2156efb with native GPU image consumers.
+
 - Align published Ziran ef3f600d and Kryon 04a6d240 with maintained game consumers.
 
 - Pin Ziran fe57aa00 and Kryon 0724d828 so game hosts keep one Kryon in the
