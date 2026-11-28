@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align published Ziran ef3f600d and Kryon 6dd57498 with maintained game consumers.
+
 - Pin Ziran fe57aa00 and Kryon 0724d828 so game hosts keep one Kryon in the
   graph with typed TSX controls.
 
