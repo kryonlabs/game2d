@@ -7,7 +7,7 @@
 
 - Preserve ordered discrete keyboard presses with `Game2D/Sdl.GetKeyPressed` while retaining held and pressed frame snapshots.
 
-- Share Kryon 71a62c5a with current TSX game hosts so their native widget types resolve through one locked dependency graph.
+- Share the verified Kryon 18a629deb graph with current TSX game hosts so their native widget types resolve through one locked dependency graph.
 
 - `Game2D/Sdl` submits textured triangle lists with `DrawTextureTriangles(texture, positions, uvs, colors)`, validated and batched through the existing geometry queue.
 
