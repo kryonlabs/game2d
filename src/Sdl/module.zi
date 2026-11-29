@@ -361,6 +361,9 @@ blend: s32 = SDL_BLEND;
 // draws otherwise, changes a queued texture or reads the frame flushes first.
 BATCH_VERTICES :: 8192;
 BATCH_INDICES :: 24576;
+// One DrawTextureTriangles chunk, a multiple of three so chunk edges stay
+// on triangle boundaries.
+TRIANGLE_CHUNK :: 768;
 batch_vertices: [BATCH_VERTICES]Vertex;
 batch_indices: [BATCH_INDICES]s32;
 batch_vertex_count: s32;
@@ -1273,6 +1276,37 @@ DrawTexture :: (texture: Texture2D, pos_x: s32, pos_y: s32, tint: Color) {
     width := cast(float32)texture.width; height := cast(float32)texture.height
     DrawTexturePro(texture, .{0.0, 0.0, width, height},
         .{cast(float32)pos_x, cast(float32)pos_y, width, height}, .{}, 0.0, tint)
+}
+
+// Submits a triangle list painted with `texture`: three vertices per
+// triangle, each with its own position (through the active camera),
+// normalized texture UV and color. Returns false, drawing nothing, when the
+// arrays disagree, hold a partial triangle, leave the normalized UV range or
+// name a texture that is not loaded. List pieces fill the usual batch, so a
+// run of calls still reaches SDL as one geometry call.
+DrawTextureTriangles :: (texture: Texture2D, positions: []Vector2, uvs: []Vector2,
+    colors: []Color) -> bool {
+    if positions.count == 0 || positions.count != uvs.count ||
+        positions.count != colors.count || positions.count % 3 != 0 { return false }
+    slot := Slot(texture.id)
+    if slot == null || slot.width <= 0 || slot.height <= 0 { return false }
+    for index: cast(s64)0..positions.count - 1 {
+        if uvs[index].x < 0.0 || uvs[index].x > 1.0 ||
+            uvs[index].y < 0.0 || uvs[index].y > 1.0 { return false }
+    }
+    vertices: [TRIANGLE_CHUNK]Vertex
+    filled: s32 = 0
+    none: [1]s32
+    for index: cast(s64)0..positions.count - 1 {
+        at := Place(positions[index].x, positions[index].y)
+        vertices[filled] = .{at.x, at.y, colors[index], uvs[index].x, uvs[index].y}
+        filled += 1
+        if filled == TRIANGLE_CHUNK || index == positions.count - 1 {
+            Emit(vertices[0:filled], none[0:0], slot.handle)
+            filled = 0
+        }
+    }
+    return true
 }
 
 LoadRenderTexture :: (width: s32, height: s32) -> RenderTexture2D {

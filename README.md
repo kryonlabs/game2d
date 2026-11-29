@@ -38,7 +38,11 @@ Kryon's Cairo window raster, so a game that draws Kryon widgets supplies the
 ships Ogg Vorbis or MP3 also imports `std/audio_decode_vorbis` or
 `std/audio_decode_mp3` and links that codec, so a game carries only the decoders
 it uses. Render textures draw upright with a negative source height, as games
-already draw them. `SetFixedFrameTime(seconds)` makes every frame last exactly
+already draw them. `DrawTextureTriangles(texture, positions, uvs, colors)`
+submits a textured triangle list — three vertices per triangle with
+per-vertex color and normalized UVs, batched with the other draws — and
+returns false when the arrays disagree, hold a partial triangle or name an
+unloaded texture. `SetFixedFrameTime(seconds)` makes every frame last exactly
 that long for `GetFrameTime` and `GetTime`, for deterministic headless and
 replayed runs (SDL's `offscreen` or `dummy` video driver needs no display).
 Gamepads use raylib's button and axis numbering (`GAMEPAD_BUTTON_*`,

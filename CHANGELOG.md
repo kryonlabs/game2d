@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `Game2D/Sdl` submits textured triangle lists with `DrawTextureTriangles(texture, positions, uvs, colors)`, validated and batched through the existing geometry queue.
+
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
 
 - Share published Ziran bbaac5e4 and Kryon f2156efb with native GPU image consumers.
