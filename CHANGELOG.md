@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Treat the SDL select keysym (Android dpad center) as Enter in `Game2D/Sdl.KeyOf` so Android gamepad-style menus confirm like keyboard Enter.
+
 - Use the compiler fix that stores TS and TSX exports as checked `.zir` modules
   in published ZX libraries.
 

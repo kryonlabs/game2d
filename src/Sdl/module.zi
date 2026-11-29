@@ -446,11 +446,14 @@ PadSample :: () {
 
 // SDL keycodes to the game key values: letters as uppercase ASCII, named
 // keys from 256 (Escape).
+SDLK_SELECT :: 0x40000077; // SDL_keycode.h: SDL_SCANCODE_TO_KEYCODE(SDL_SCANCODE_SELECT)
 KeyOf :: (sym: s32) -> s32 {
     if sym >= 97 && sym <= 122 { return sym - 32 }
     if sym >= 32 && sym < 127 { return sym }
     if sym == 27 { return 256 }
     if sym == 13 { return 257 }
+    // Android's dpad center arrives as the select keysym; it confirms like Enter.
+    if sym == SDLK_SELECT { return 257 }
     if sym == 9 { return 258 }
     if sym == 8 { return 259 }
     if sym == 127 { return 261 }
