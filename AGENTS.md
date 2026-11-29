@@ -25,7 +25,7 @@ make test    # package tests
 ## Pins and links
 
 - Ziran toolchain: `bbaac5e493973e616e90f1f7ac84dfeb32134194`
-- Kryon: `f2156efb5b62e55e8514e235d60841088c7049b1`
+- Kryon: `71a62c5a0d94960863338b25e8927eb1a78baae0`
 - `Sdl` links `sdl2 zlib cairo pangocairo glib-2.0`; games add only the audio
 decoders they ship (`std/audio_decode_vorbis`, `std/audio_decode_mp3`).
 

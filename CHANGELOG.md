@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share Kryon 71a62c5a with current TSX game hosts so their native widget types resolve through one locked dependency graph.
+
 - `Game2D/Sdl` submits textured triangle lists with `DrawTextureTriangles(texture, positions, uvs, colors)`, validated and batched through the existing geometry queue.
 
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
