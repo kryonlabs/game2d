@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use the compiler fix that stores TS and TSX exports as checked `.zir` modules
+  in published ZX libraries.
+
 - Preserve ordered discrete keyboard presses with `Game2D/Sdl.GetKeyPressed` while retaining held and pressed frame snapshots.
 
 - Share Kryon 71a62c5a with current TSX game hosts so their native widget types resolve through one locked dependency graph.
