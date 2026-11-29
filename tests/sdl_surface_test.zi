@@ -51,10 +51,11 @@ RED :: Color.{220, 0, 0, 255};
 GREEN :: Color.{0, 200, 0, 255};
 BLUE :: Color.{0, 0, 230, 255};
 
-PushKey :: (down: bool, sym: s32) -> bool {
+PushKey :: (down: bool, sym: s32, repeated: bool = false) -> bool {
     event: Event
     event.kind = ifx down then cast(u32)0x300 else cast(u32)0x301
-    event.which = ifx down then cast(u32)1 else cast(u32)0 // pressed, not a repeat
+    event.which = ifx down then cast(u32)1 else cast(u32)0
+    if repeated { event.which |= cast(u32)256 } // SDL keyboard repeat byte
     event.x = sym
     return Push(cast(*void)*event) == 1
 }
@@ -175,11 +176,32 @@ Input :: () -> s32 {
     if !PushKey(true, 97) { return 40 }
     Frame()
     if !IsKeyPressed(KEY_A) || !IsKeyDown(KEY_A) { return 41 }
+    if GetKeyPressed() != KEY_A || GetKeyPressed() != KEY_NULL || !IsKeyPressed(KEY_A) { return 120 }
     Frame()
     if IsKeyPressed(KEY_A) || !IsKeyDown(KEY_A) { return 42 }
     if !PushKey(false, 97) { return 43 }
     Frame()
     if IsKeyDown(KEY_A) { return 44 }
+    // All pulses arrive before a single poll, as when rendering takes longer
+    // than a user's menu sequence. Repeat events and duplicate held downs
+    // must not create actions; releases still update the held snapshot.
+    for index: 0..2 {
+        if !PushKey(true, 0x40000051) || !PushKey(false, 0x40000051) { return 121 }
+    }
+    if !PushKey(true, 13) || !PushKey(true, 13, true) || !PushKey(true, 13) || !PushKey(false, 13) { return 122 }
+    if !PushKey(true, 0x40000052) { return 123 }
+    Frame()
+    if IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_ENTER) || !IsKeyDown(KEY_UP) { return 124 }
+    if !IsKeyPressed(KEY_DOWN) || !IsKeyPressed(KEY_ENTER) || !IsKeyPressed(KEY_UP) { return 125 }
+    for index: 0..2 { if GetKeyPressed() != KEY_DOWN { return 126 } }
+    if GetKeyPressed() != KEY_ENTER || GetKeyPressed() != KEY_UP || GetKeyPressed() != KEY_NULL { return 127 }
+    if !IsKeyPressed(KEY_DOWN) { return 128 }
+    Frame()
+    if GetKeyPressed() != KEY_NULL || IsKeyPressed(KEY_UP) || !IsKeyDown(KEY_UP) { return 129 }
+    if !PushKey(false, 0x40000052) || !PushKey(true, 97) || !PushKey(false, 97) { return 130 }
+    Frame() // Leave this frame's press unread.
+    Frame()
+    if GetKeyPressed() != KEY_NULL || IsKeyDown(KEY_UP) { return 131 }
     if !PushButton(true, 30, 40) { return 45 }
     Frame()
     position := GetMousePosition()

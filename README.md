@@ -45,6 +45,12 @@ returns false when the arrays disagree, hold a partial triangle or name an
 unloaded texture. `SetFixedFrameTime(seconds)` makes every frame last exactly
 that long for `GetFrameTime` and `GetTime`, for deterministic headless and
 replayed runs (SDL's `offscreen` or `dummy` video driver needs no display).
+`GetKeyPressed()` consumes this frame's non-repeat key-down events in SDL
+arrival order, including separate presses of the same key. It returns
+`KEY_NULL` when empty; unread events expire at the next input poll.
+`IsKeyPressed` and `IsKeyDown` remain independent frame snapshots, so draining
+the queue does not change either query.
+
 Gamepads use raylib's button and axis numbering (`GAMEPAD_BUTTON_*`,
 `GAMEPAD_AXIS_*`) over SDL's game controllers. `ToggleFullscreen` scales the
 game to the screen at its own size, so `GetScreenWidth` and mouse positions

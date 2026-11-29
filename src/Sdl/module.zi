@@ -8,6 +8,7 @@
 // Texture2D, Vector2, Rectangle and Camera are Kryon's own types.
 #import "std/c_string"
 #import "std/file"
+#import "std/vec"
 #import "std/byte_text_linux"
 using Geometry :: #import "kryon/geometry";
 using Drawing :: #import "kryon/drawing_props";
@@ -346,6 +347,10 @@ text_cache: [TEXT_CACHE]TextEntry;
 frames: u64;
 keys_down: [512]bool;
 keys_pressed: [512]bool;
+// Discrete presses retain SDL delivery order, including repeated pulses of
+// the same key within one frame. Held/pressed snapshots remain independent.
+key_presses: Vec(s32);
+key_press_at: s64;
 buttons_down: [3]bool;
 buttons_pressed: [3]bool;
 mouse: Vector2;
@@ -489,6 +494,8 @@ TouchFind :: (finger: s64) -> s32 {
 Seconds :: (ticks: u64) -> float64 { return cast(float64)ticks / cast(float64)time_frequency }
 
 PollEvents :: () {
+    unused VecResize(key_presses, 0)
+    key_press_at = 0
     for key: 0..511 { keys_pressed[key] = false }
     for button: 0..2 { buttons_pressed[button] = false }
     mouse_previous = mouse
@@ -501,7 +508,11 @@ PollEvents :: () {
             key := KeyOf(key_event.sym)
             if key > 0 && key < 512 {
                 down := event.kind == cast(u32)0x300
-                if down && key_event.repeated == cast(u8)0 && !keys_down[key] { keys_pressed[key] = true; Interacted() }
+                if down && key_event.repeated == cast(u8)0 && !keys_down[key] {
+                    keys_pressed[key] = true
+                    VecPush(key_presses, key)
+                    Interacted()
+                }
                 keys_down[key] = down
                 if down && exit_key != 0 && key == exit_key { should_close = true }
             }
@@ -882,6 +893,7 @@ InitWindow :: (width: s32, height: s32, title: string) {
 CloseWindow :: () {
     if window == null { return }
     batch_vertex_count = 0; batch_index_count = 0
+    VecFree(key_presses); key_press_at = 0
     for index: 0..TEXTURES - 1 {
         if textures[index].handle != null { SdlDestroyTexture(textures[index].handle); textures[index] = .{} }
     }
@@ -1041,7 +1053,15 @@ GetRandomValue :: (minimum: s32, maximum: s32) -> s32 {
     return cast(s32)(cast(s64)low + cast(s64)(cast(u64)NextRandom() % span))
 }
 
-// Input, as of the last EndDrawing.
+// Input, as of the last EndDrawing. GetKeyPressed consumes each non-repeat
+// key-down in delivery order; KEY_NULL means empty. Unread presses expire
+// at the next poll, independently of IsKeyPressed and IsKeyDown snapshots.
+GetKeyPressed :: () -> s32 {
+    if key_press_at >= key_presses.count { return KEY_NULL }
+    key := key_presses[key_press_at]
+    key_press_at += 1
+    return key
+}
 IsKeyPressed :: (key: s32) -> bool { return key > 0 && key < 512 && keys_pressed[key] }
 IsKeyDown :: (key: s32) -> bool { return key > 0 && key < 512 && keys_down[key] }
 IsMouseButtonPressed :: (button: s32) -> bool { return button >= 0 && button < 3 && buttons_pressed[button] }
