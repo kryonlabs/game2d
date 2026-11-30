@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Game2D with Kryon 7dc876a6.
+
 - Align the shared TSX dependencies with Kryon 5a08a314.
 
 - Give SDL surface fixtures private D-Bus sessions as well as private displays,
