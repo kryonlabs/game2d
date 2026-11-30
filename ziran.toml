@@ -4,11 +4,11 @@ module_roots = ["src", "src/tsx", "tests"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "d40a52cb2ee6df875f9754b728106f60be192d6b"
+ref = "101b3d2f4e40278cbde18821a097765488bd32d8"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "5b0f2f4a750ed93f143568e9d636be95b49dda22"
+ref = "dfdcaa7fb0583f26b0503aed9f54277dfced7172"
 
 [exports]
 Game2D = "src/Game2D/module.zi"
