@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Game2D with Kryon 75745646.
+
 - Align Game2D with Kryon 232fcaa5.
 
 - Align Game2D with Kryon 7dc876a6.
