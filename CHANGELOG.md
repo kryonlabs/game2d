@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Give SDL surface fixtures private D-Bus sessions as well as private displays,
+  without requesting desktop screensaver inhibition.
+
+- Use the shared Ziran 52aa4063 and Kryon 7f9c3c48 toolchain for typed TSX
+  components and the native, portable and web host integrations.
+
 - Use Kryon's published Android frame readiness, portable audio and asset fixes.
 
 - Treat the SDL select keysym (Android dpad center) as Enter in `Game2D/Sdl.KeyOf` so Android gamepad-style menus confirm like keyboard Enter.
