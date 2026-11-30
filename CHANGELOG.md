@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align the shared TSX dependencies with Kryon 5a08a314.
+
 - Give SDL surface fixtures private D-Bus sessions as well as private displays,
   without requesting desktop screensaver inhibition.
 
