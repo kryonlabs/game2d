@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Game2D with Ziran 0.10.2 and Kryon e29b5dcbc.
+
 - Align Game2D with Kryon b0636e491's deterministic AVIF pin.
 
 - Align Game2D with Kryon 75745646.
