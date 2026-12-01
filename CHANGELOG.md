@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin the Ziran toolchain to a8a04f96 and Kryon to 34e7b715.
+
 - Align Game2D with Ziran 0.10.2 and Kryon e29b5dcbc.
 
 - Align Game2D with Kryon b0636e491's deterministic AVIF pin.
