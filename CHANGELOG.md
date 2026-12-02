@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align the checked toolchain with Kryon’s clipboard lifetime fix.
+
 - Pin the Ziran toolchain to a8a04f96 and Kryon to e90355f1.
 
 - Align Game2D with Ziran 0.10.2 and Kryon e29b5dcbc.
