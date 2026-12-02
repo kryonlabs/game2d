@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share Kryon’s checked TypeScript project-host support with app consumers.
+
 - Align the checked toolchain with Kryon’s clipboard lifetime fix.
 
 - Pin the Ziran toolchain to a8a04f96 and Kryon to e90355f1.
